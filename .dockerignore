@@ -1,0 +1,15 @@
+.git
+.env
+.venv
+.uv-cache
+.python-cache
+.docker-local
+.pytest_cache
+.mypy_cache
+.ruff_cache
+data/generated
+__pycache__
+*.pyc
+.coverage
+htmlcov
+notes

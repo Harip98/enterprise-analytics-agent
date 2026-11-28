@@ -1,0 +1,11 @@
+[
+  {
+    "tool": "execute_sql",
+    "args": {
+      "sql": "SELECT (SELECT SUM(quantity * unit_price - discount_amount) FROM order_items) - COALESCE((SELECT SUM(refund_amount) FROM returns),0) AS net_revenue"
+    }
+  },
+  {
+    "final": true
+  }
+]

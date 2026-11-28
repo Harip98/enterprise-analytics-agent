@@ -1,0 +1,87 @@
+{
+  "answer": "Offline fixture executed the specified tools. Inspect the attached evidence.",
+  "status": "completed",
+  "evidence_ids": [
+    "document-4045ec98-889e-5d9c-b92e-916668cee941",
+    "document-57f2bfe0-d4dd-59ca-9fda-6d1402e47bea",
+    "document-ee6ba357-17cf-5850-8751-b614cade0e53",
+    "document-0550bfa4-9bae-5ad3-950f-6d5749f4721c"
+  ],
+  "claims": [],
+  "limitations": [
+    "Scripted fixture output; no live model was evaluated."
+  ],
+  "evidence": [
+    {
+      "source_type": "document",
+      "source_id": "document-4045ec98-889e-5d9c-b92e-916668cee941",
+      "description": "sales-strategy.md",
+      "data": {
+        "text": "# Sales strategy and evidence limits\n\nSynthetic business document for fictional Northstar Retail.\n\nPrioritize measuring regional target attainment and the Outdoor mix shift before proposing actions. No competitor pricing, acquisition cost, profit margin or campaign data is available. Insufficient evidence is the correct outcome for profit or causal attribution questions. All documents are synthetic portfolio material, not employer records.",
+        "document_id": "sales-strategy",
+        "filename": "sales-strategy.md",
+        "category": "strategy",
+        "department": "sales",
+        "version": "1",
+        "page": 1,
+        "chunk_id": "4045ec98-889e-5d9c-b92e-916668cee941",
+        "content_hash": "ece0685b69e69334183f298d934e04b87c7fd4241e23dfb6b14b967c63d3018e"
+      }
+    },
+    {
+      "source_type": "document",
+      "source_id": "document-57f2bfe0-d4dd-59ca-9fda-6d1402e47bea",
+      "description": "q1-review.md",
+      "data": {
+        "text": "# 2024 Q1 business review\n\nSynthetic business document for fictional Northstar Retail.\n\nReporting period: January through March 2024. The six-product catalogue serves North, South, East and West. This synthetic review does not certify numerical results; query the database for actual aggregates. Customer segments are consumer, business and enterprise, with no personal attributes.",
+        "document_id": "q1-review",
+        "filename": "q1-review.md",
+        "category": "review",
+        "department": "sales",
+        "version": "1",
+        "page": 1,
+        "chunk_id": "57f2bfe0-d4dd-59ca-9fda-6d1402e47bea",
+        "content_hash": "32923cf3b76af6af22129baa1d4775e7ef4708dcdd38d9a07820cdaeec51edfa"
+      }
+    },
+    {
+      "source_type": "document",
+      "source_id": "document-ee6ba357-17cf-5850-8751-b614cade0e53",
+      "description": "kpi-dictionary.md",
+      "data": {
+        "text": "# KPI and data dictionary\n\nSynthetic business document for fictional Northstar Retail.\n\nAn order has one or more order_items. Unit return rate is total returned quantity divided by total sold quantity, not a percentage of orders. Average order value is net revenue divided by distinct order IDs. Quarter boundaries are calendar quarters. Relative periods use reference date 2025-01-01; last quarter means 2024-10-01 inclusive through 2025-01-01 exclusive.",
+        "document_id": "kpi-dictionary",
+        "filename": "kpi-dictionary.md",
+        "category": "dictionary",
+        "department": "finance",
+        "version": "1",
+        "page": 1,
+        "chunk_id": "ee6ba357-17cf-5850-8751-b614cade0e53",
+        "content_hash": "6a4ad56fe9087089abc999ecab1ebd355e33283114828fc7c8e3623ece8d6a62"
+      }
+    },
+    {
+      "source_type": "document",
+      "source_id": "document-0550bfa4-9bae-5ad3-950f-6d5749f4721c",
+      "description": "q3-review.md",
+      "data": {
+        "text": "# 2024 Q3 business review\n\nSynthetic business document for fictional Northstar Retail.\n\nReporting period: July through September 2024. Trail Backpack receives a higher selection weight from July onward in the synthetic generator. Inspect sales quantity and net revenue to measure its realized contribution. A weight change is part of dataset design, not evidence of a real marketing campaign.",
+        "document_id": "q3-review",
+        "filename": "q3-review.md",
+        "category": "review",
+        "department": "sales",
+        "version": "1",
+        "page": 1,
+        "chunk_id": "0550bfa4-9bae-5ad3-950f-6d5749f4721c",
+        "content_hash": "66767d3d5e090dc3fc7aa837124ea2f2f53a4bdea86616d7ae71d371cc734a83"
+      }
+    }
+  ],
+  "executed_queries": [],
+  "usage": {
+    "model_calls": 2,
+    "tool_calls": 1,
+    "tokens": null,
+    "elapsed_seconds": 0.047
+  }
+}

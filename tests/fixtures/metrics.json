@@ -1,0 +1,11 @@
+{
+  "dataset_version": "retail-2024-v1",
+  "orders": 10000,
+  "items": 20168,
+  "gross_revenue": "4680450.00",
+  "discounts": "233654.25",
+  "refunds": "212044.50",
+  "net_revenue": "4234751.25",
+  "units_sold": 50395,
+  "units_returned": 2327
+}

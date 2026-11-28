@@ -1,0 +1,48 @@
+{
+  "answer": "Offline fixture executed the specified tools. Inspect the attached evidence.",
+  "status": "completed",
+  "evidence_ids": [
+    "sql-6838ab05cc3f40b1b0e113d2262ea2e4"
+  ],
+  "claims": [
+    {
+      "evidence_id": "sql-6838ab05cc3f40b1b0e113d2262ea2e4",
+      "column": "net_revenue",
+      "row": 0,
+      "value": "4234751.25"
+    }
+  ],
+  "limitations": [
+    "Scripted fixture output; no live model was evaluated."
+  ],
+  "evidence": [
+    {
+      "source_type": "sql",
+      "source_id": "sql-6838ab05cc3f40b1b0e113d2262ea2e4",
+      "description": "Validated read-only query",
+      "data": {
+        "sql": "SELECT (SELECT SUM(quantity * unit_price - discount_amount) FROM order_items) - COALESCE((SELECT SUM(refund_amount) FROM returns), 0) AS net_revenue",
+        "columns": [
+          "net_revenue"
+        ],
+        "rows": [
+          {
+            "net_revenue": "4234751.25"
+          }
+        ],
+        "row_count": 1,
+        "truncated": false,
+        "duration_ms": 3.536
+      }
+    }
+  ],
+  "executed_queries": [
+    "SELECT (SELECT SUM(quantity * unit_price - discount_amount) FROM order_items) - COALESCE((SELECT SUM(refund_amount) FROM returns), 0) AS net_revenue"
+  ],
+  "usage": {
+    "model_calls": 2,
+    "tool_calls": 1,
+    "tokens": null,
+    "elapsed_seconds": 0.094
+  }
+}

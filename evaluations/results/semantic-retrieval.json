@@ -1,0 +1,177 @@
+{
+  "run_at": "2026-12-28T12:12:48.430843+00:00",
+  "inference": "embedding_only",
+  "embedding_provider": "ollama",
+  "embedding_model": "nomic-embed-text",
+  "embedding_dimensions": 768,
+  "embedding_num_gpu": 0,
+  "database": "postgresql",
+  "retrieval_backend": "pgvector",
+  "source_digest": "6ad86e69e164e7fa248d3928d4ddb20b516020d134eb248419ffed2a500a6cc8",
+  "evaluation_version": "retail-2024-eval-v2",
+  "cases": 10,
+  "expected_document_top1": {
+    "numerator": 10,
+    "denominator": 10
+  },
+  "expected_document_top4": {
+    "numerator": 10,
+    "denominator": 10
+  },
+  "elapsed_seconds": 6.011,
+  "results": [
+    {
+      "id": "EAA-021",
+      "question": "How is net revenue calculated?",
+      "expected_documents": [
+        "revenue-policy"
+      ],
+      "retrieved_documents": [
+        "revenue-policy",
+        "target-methodology",
+        "kpi-dictionary",
+        "return-policy"
+      ],
+      "top1_hit": true,
+      "top4_hit": true
+    },
+    {
+      "id": "EAA-022",
+      "question": "What does unit return rate mean?",
+      "expected_documents": [
+        "kpi-dictionary"
+      ],
+      "retrieved_documents": [
+        "kpi-dictionary",
+        "return-policy",
+        "revenue-policy",
+        "category-summary"
+      ],
+      "top1_hit": true,
+      "top4_hit": true
+    },
+    {
+      "id": "EAA-023",
+      "question": "How are refunds rounded?",
+      "expected_documents": [
+        "return-policy"
+      ],
+      "retrieved_documents": [
+        "return-policy",
+        "revenue-policy",
+        "kpi-dictionary",
+        "pricing-policy"
+      ],
+      "top1_hit": true,
+      "top4_hit": true
+    },
+    {
+      "id": "EAA-024",
+      "question": "How are regional targets set?",
+      "expected_documents": [
+        "target-methodology"
+      ],
+      "retrieved_documents": [
+        "target-methodology",
+        "west-region",
+        "sales-strategy",
+        "q4-review"
+      ],
+      "top1_hit": true,
+      "top4_hit": true
+    },
+    {
+      "id": "EAA-025",
+      "question": "Are discounts per unit or per line?",
+      "expected_documents": [
+        "pricing-policy"
+      ],
+      "retrieved_documents": [
+        "pricing-policy",
+        "revenue-policy",
+        "kpi-dictionary",
+        "return-policy"
+      ],
+      "top1_hit": true,
+      "top4_hit": true
+    },
+    {
+      "id": "EAA-026",
+      "question": "What happened to product mix from July?",
+      "expected_documents": [
+        "q3-review"
+      ],
+      "retrieved_documents": [
+        "q3-review",
+        "q4-review",
+        "category-summary",
+        "west-region"
+      ],
+      "top1_hit": true,
+      "top4_hit": true
+    },
+    {
+      "id": "EAA-027",
+      "question": "What are the assumptions for Q4?",
+      "expected_documents": [
+        "q4-review"
+      ],
+      "retrieved_documents": [
+        "q4-review",
+        "q2-review",
+        "west-region",
+        "q3-review"
+      ],
+      "top1_hit": true,
+      "top4_hit": true
+    },
+    {
+      "id": "EAA-028",
+      "question": "Is channel disruption a verified cause in West?",
+      "expected_documents": [
+        "west-region"
+      ],
+      "retrieved_documents": [
+        "west-region",
+        "sales-strategy",
+        "target-methodology",
+        "q4-review"
+      ],
+      "top1_hit": true,
+      "top4_hit": true
+    },
+    {
+      "id": "EAA-029",
+      "question": "Which products are in Outdoor?",
+      "expected_documents": [
+        "category-summary"
+      ],
+      "retrieved_documents": [
+        "category-summary",
+        "q3-review",
+        "sales-strategy",
+        "target-methodology"
+      ],
+      "top1_hit": true,
+      "top4_hit": true
+    },
+    {
+      "id": "EAA-030",
+      "question": "Do we have profit margin or competitor data?",
+      "expected_documents": [
+        "sales-strategy"
+      ],
+      "retrieved_documents": [
+        "sales-strategy",
+        "revenue-policy",
+        "west-region",
+        "target-methodology"
+      ],
+      "top1_hit": true,
+      "top4_hit": true
+    }
+  ],
+  "limitations": [
+    "Retrieval-only check over all 10 document cases; no chat model or answer evaluation."
+  ]
+}

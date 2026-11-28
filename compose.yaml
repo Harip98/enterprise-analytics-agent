@@ -1,0 +1,56 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: enterprise_analytics
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      INGEST_PASSWORD: ${INGEST_PASSWORD:?Set INGEST_PASSWORD in .env}
+      ANALYTICS_PASSWORD: ${ANALYTICS_PASSWORD:?Set ANALYTICS_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/bootstrap.sh:/docker-entrypoint-initdb.d/10-bootstrap.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d enterprise_analytics"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    profiles: [app]
+    image: enterprise-analytics-agent:local
+    build: .
+    environment:
+      EAA_DATABASE_URL: postgresql+psycopg://analytics_reader:${ANALYTICS_PASSWORD}@db:5432/enterprise_analytics
+      EAA_ADMIN_DATABASE_URL: postgresql+psycopg://analytics_ingest:${INGEST_PASSWORD}@db:5432/enterprise_analytics
+      EAA_API_KEY: ${EAA_API_KEY:-}
+      EAA_ADMIN_API_KEY: ${EAA_ADMIN_API_KEY:-}
+      EAA_ENABLE_INFERENCE: ${EAA_ENABLE_INFERENCE:-false}
+      EAA_PROVIDER: ${EAA_PROVIDER:-ollama}
+      EAA_MODEL: ${EAA_MODEL:-qwen3:8b}
+      EAA_MODEL_API_KEY: ${EAA_MODEL_API_KEY:-}
+      EAA_OLLAMA_URL: ${EAA_CONTAINER_OLLAMA_URL:-http://host.docker.internal:11434}
+      EAA_OLLAMA_REASONING: ${EAA_OLLAMA_REASONING:-false}
+      EAA_OLLAMA_NUM_GPU: ${EAA_OLLAMA_NUM_GPU:-}
+      EAA_OLLAMA_CONTEXT_TOKENS: ${EAA_OLLAMA_CONTEXT_TOKENS:-4096}
+      EAA_EMBEDDING_NUM_GPU: ${EAA_EMBEDDING_NUM_GPU:-0}
+      EAA_MODEL_TIMEOUT: ${EAA_MODEL_TIMEOUT:-30}
+      EAA_REQUEST_TIMEOUT: ${EAA_REQUEST_TIMEOUT:-60}
+      EAA_MAX_OUTPUT_TOKENS: ${EAA_MAX_OUTPUT_TOKENS:-2000}
+      EAA_SESSION_TTL_HOURS: ${EAA_SESSION_TTL_HOURS:-24}
+      EAA_EMBEDDING_PROVIDER: ${EAA_EMBEDDING_PROVIDER:-fixture}
+      EAA_EMBEDDING_MODEL: ${EAA_EMBEDDING_MODEL:-fixture-keyword-v1}
+      EAA_EMBEDDING_DIMENSIONS: ${EAA_EMBEDDING_DIMENSIONS:-32}
+      EAA_EMBEDDING_API_KEY: ${EAA_EMBEDDING_API_KEY:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - app_state:/app/data/generated
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  app_state:
+  postgres_data:

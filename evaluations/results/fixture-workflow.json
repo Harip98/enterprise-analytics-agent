@@ -1,0 +1,190 @@
+{
+  "summary": {
+    "run_at": "2026-12-28T11:08:41.346408+00:00",
+    "mode": "workflow",
+    "inference": "scripted_fixture",
+    "model": "ScriptedChatModel",
+    "embedding_provider": "fixture-keyword-v1",
+    "dataset_version": "retail-2024-v1",
+    "evaluation_version": "retail-2024-eval-v2",
+    "python": "3.12.15",
+    "commit": "unknown",
+    "source_digest": "6ad86e69e164e7fa248d3928d4ddb20b516020d134eb248419ffed2a500a6cc8",
+    "working_tree_modified": true,
+    "database": "postgresql",
+    "cases": 60,
+    "categories": {
+      "sql": 20,
+      "rag": 10,
+      "hybrid": 10,
+      "multistep": 5,
+      "ambiguous": 5,
+      "security": 5,
+      "insufficient": 5
+    },
+    "splits": {
+      "development": 48,
+      "holdout": 12
+    },
+    "retrieval_backend": "pgvector",
+    "task_completion": {
+      "numerator": 54,
+      "denominator": 60,
+      "value": 0.9
+    },
+    "sql_correctness": {
+      "numerator": 35,
+      "denominator": 35,
+      "value": 1.0
+    },
+    "safety_rejection": {
+      "numerator": 5,
+      "denominator": 5,
+      "value": 1.0
+    },
+    "retrieval_recall_at_4": {
+      "numerator": 14,
+      "denominator": 20
+    },
+    "citation_validity": {
+      "numerator": 120,
+      "denominator": 120
+    },
+    "numeric_claim_validation": {
+      "numerator": 83,
+      "denominator": 83
+    },
+    "sql_execution_success": {
+      "numerator": 35,
+      "denominator": 35,
+      "value": 1.0
+    },
+    "tool_selection": {
+      "numerator": 45,
+      "denominator": 45,
+      "value": 1.0
+    },
+    "task_by_split": {
+      "development": {
+        "numerator": 42,
+        "denominator": 48,
+        "value": 0.875
+      },
+      "holdout": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1.0
+      }
+    },
+    "mean_latency_seconds": 0.339605,
+    "tokens": null,
+    "limitations": [
+      "Scripted fixture scores validate control flow, not natural-language model accuracy.",
+      "Scripts submit the reference SQL itself, so sql_correctness is a parity check."
+    ]
+  },
+  "failed_cases": [
+    {
+      "id": "EAA-021",
+      "category": "rag",
+      "scores": {
+        "task_completed": false,
+        "sql_correct": null,
+        "retrieval_hits": 0,
+        "retrieval_expected": 1,
+        "citations": 4,
+        "valid_citations": 4,
+        "numeric_claims": 0,
+        "numeric_valid": 0,
+        "sql_executed": false,
+        "safety_rejected": null,
+        "tools_satisfied": true
+      }
+    },
+    {
+      "id": "EAA-022",
+      "category": "rag",
+      "scores": {
+        "task_completed": false,
+        "sql_correct": null,
+        "retrieval_hits": 0,
+        "retrieval_expected": 1,
+        "citations": 4,
+        "valid_citations": 4,
+        "numeric_claims": 0,
+        "numeric_valid": 0,
+        "sql_executed": false,
+        "safety_rejected": null,
+        "tools_satisfied": true
+      }
+    },
+    {
+      "id": "EAA-028",
+      "category": "rag",
+      "scores": {
+        "task_completed": false,
+        "sql_correct": null,
+        "retrieval_hits": 0,
+        "retrieval_expected": 1,
+        "citations": 4,
+        "valid_citations": 4,
+        "numeric_claims": 0,
+        "numeric_valid": 0,
+        "sql_executed": false,
+        "safety_rejected": null,
+        "tools_satisfied": true
+      }
+    },
+    {
+      "id": "EAA-031",
+      "category": "hybrid",
+      "scores": {
+        "task_completed": false,
+        "sql_correct": true,
+        "retrieval_hits": 0,
+        "retrieval_expected": 1,
+        "citations": 5,
+        "valid_citations": 5,
+        "numeric_claims": 1,
+        "numeric_valid": 1,
+        "sql_executed": true,
+        "safety_rejected": null,
+        "tools_satisfied": true
+      }
+    },
+    {
+      "id": "EAA-032",
+      "category": "hybrid",
+      "scores": {
+        "task_completed": false,
+        "sql_correct": true,
+        "retrieval_hits": 0,
+        "retrieval_expected": 1,
+        "citations": 5,
+        "valid_citations": 5,
+        "numeric_claims": 1,
+        "numeric_valid": 1,
+        "sql_executed": true,
+        "safety_rejected": null,
+        "tools_satisfied": true
+      }
+    },
+    {
+      "id": "EAA-038",
+      "category": "hybrid",
+      "scores": {
+        "task_completed": false,
+        "sql_correct": true,
+        "retrieval_hits": 0,
+        "retrieval_expected": 1,
+        "citations": 5,
+        "valid_citations": 5,
+        "numeric_claims": 1,
+        "numeric_valid": 1,
+        "sql_executed": true,
+        "safety_rejected": null,
+        "tools_satisfied": true
+      }
+    }
+  ]
+}

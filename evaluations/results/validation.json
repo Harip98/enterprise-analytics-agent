@@ -1,0 +1,23 @@
+{
+  "validation_date": "2026-12-28",
+  "python": "3.12.15",
+  "source_digest": "6ad86e69e164e7fa248d3928d4ddb20b516020d134eb248419ffed2a500a6cc8",
+  "tests": {
+    "passed": 106,
+    "warnings": 1,
+    "duration_seconds": 153.5,
+    "postgresql_integration": true
+  },
+  "statement_coverage": {
+    "covered": 1366,
+    "total": 1472,
+    "percent": 92.79891304347827
+  },
+  "docker_build": {
+    "exit_code": 0,
+    "image_id": "sha256:58801c16c6a77cf7bbaf35503d3a6e0c0cfc2fffd709eabb1210d6d7b8b2ce72"
+  },
+  "limitations": [
+    "No hosted CI run or production deployment is claimed."
+  ]
+}

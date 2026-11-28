@@ -1,0 +1,17 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.uv-cache/
+.python-cache/
+.docker-local/
+dist/
+*.egg-info/
+data/generated/
+.coverage
+htmlcov/
+coverage.xml
+notes/

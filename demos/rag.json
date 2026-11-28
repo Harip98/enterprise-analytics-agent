@@ -1,0 +1,11 @@
+[
+  {
+    "tool": "search_documents",
+    "args": {
+      "query": "How is net revenue calculated?"
+    }
+  },
+  {
+    "final": true
+  }
+]

@@ -1,0 +1,175 @@
+{
+  "answer": "Offline fixture executed the specified tools. Inspect the attached evidence.",
+  "status": "completed",
+  "evidence_ids": [
+    "sql-bfb33878e94542fb9123cf1f4e1e8c8c",
+    "calculation-b254f55b722a4c7f8cc44c4cc077dd12",
+    "document-76883695-3dcd-5d76-ada5-9d60e91ff566",
+    "document-ee6ba357-17cf-5850-8751-b614cade0e53",
+    "document-6df5c3cd-6e29-5362-9e4f-0697dc66432e",
+    "document-3c568850-3c00-560b-88f9-e6845ecba8c2"
+  ],
+  "claims": [
+    {
+      "evidence_id": "sql-bfb33878e94542fb9123cf1f4e1e8c8c",
+      "column": "orders",
+      "row": 0,
+      "value": "649"
+    },
+    {
+      "evidence_id": "sql-bfb33878e94542fb9123cf1f4e1e8c8c",
+      "column": "net_revenue",
+      "row": 0,
+      "value": "267965.25"
+    },
+    {
+      "evidence_id": "sql-bfb33878e94542fb9123cf1f4e1e8c8c",
+      "column": "orders",
+      "row": 1,
+      "value": "274"
+    },
+    {
+      "evidence_id": "sql-bfb33878e94542fb9123cf1f4e1e8c8c",
+      "column": "net_revenue",
+      "row": 1,
+      "value": "117348.0"
+    },
+    {
+      "evidence_id": "calculation-b254f55b722a4c7f8cc44c4cc077dd12",
+      "column": "value",
+      "row": 0,
+      "value": "-56.20775455026351364589251778"
+    }
+  ],
+  "limitations": [
+    "Scripted fixture output; no live model was evaluated."
+  ],
+  "evidence": [
+    {
+      "source_type": "sql",
+      "source_id": "sql-bfb33878e94542fb9123cf1f4e1e8c8c",
+      "description": "Validated read-only query",
+      "data": {
+        "sql": "SELECT CASE WHEN o.ordered_at < '2024-10-01' THEN 'Q3' ELSE 'Q4' END AS quarter, COUNT(DISTINCT o.id) AS orders, SUM(i.quantity * i.unit_price - i.discount_amount - COALESCE(r.refund_amount, 0)) AS net_revenue FROM orders AS o JOIN regions AS rg ON rg.id = o.region_id JOIN order_items AS i ON i.order_id = o.id LEFT JOIN returns AS r ON r.order_item_id = i.id WHERE rg.name = 'West' AND o.ordered_at >= '2024-07-01' AND o.ordered_at < '2025-01-01' GROUP BY 1 ORDER BY 1 NULLS LAST",
+        "columns": [
+          "quarter",
+          "orders",
+          "net_revenue"
+        ],
+        "rows": [
+          {
+            "quarter": "Q3",
+            "orders": 649,
+            "net_revenue": "267965.25"
+          },
+          {
+            "quarter": "Q4",
+            "orders": 274,
+            "net_revenue": "117348.0"
+          }
+        ],
+        "row_count": 2,
+        "truncated": false,
+        "duration_ms": 3.254
+      }
+    },
+    {
+      "source_type": "calculation",
+      "source_id": "calculation-b254f55b722a4c7f8cc44c4cc077dd12",
+      "description": "compare_periods",
+      "data": {
+        "rows": [
+          {
+            "value": "-56.20775455026351364589251778"
+          }
+        ],
+        "inputs": {
+          "evidence_id": "sql-bfb33878e94542fb9123cf1f4e1e8c8c",
+          "column": "net_revenue",
+          "operation": "compare_periods",
+          "denominator_column": null,
+          "baseline_row": 0,
+          "current_row": 1
+        },
+        "dependencies": [
+          "sql-bfb33878e94542fb9123cf1f4e1e8c8c"
+        ],
+        "truncated": false,
+        "undefined": false
+      }
+    },
+    {
+      "source_type": "document",
+      "source_id": "document-76883695-3dcd-5d76-ada5-9d60e91ff566",
+      "description": "west-region.md",
+      "data": {
+        "text": "# West regional performance memo\n\nSynthetic business document for fictional Northstar Retail.\n\nScope: West region, Q4 2024. A lower order selection weight was deliberately introduced for this quarter. A possible channel disruption is an illustrative unverified hypothesis only. There is no channel, staffing or advertising data in the database to establish a business cause. Compare Q3 and Q4 net revenue, orders and average order value.",
+        "document_id": "west-region",
+        "filename": "west-region.md",
+        "category": "regional",
+        "department": "sales",
+        "version": "1",
+        "page": 1,
+        "chunk_id": "76883695-3dcd-5d76-ada5-9d60e91ff566",
+        "content_hash": "013cf207f2bb50a988323d2600e3e6cc6283658d27b8fec2e8bdaa98782c2b2b"
+      }
+    },
+    {
+      "source_type": "document",
+      "source_id": "document-ee6ba357-17cf-5850-8751-b614cade0e53",
+      "description": "kpi-dictionary.md",
+      "data": {
+        "text": "# KPI and data dictionary\n\nSynthetic business document for fictional Northstar Retail.\n\nAn order has one or more order_items. Unit return rate is total returned quantity divided by total sold quantity, not a percentage of orders. Average order value is net revenue divided by distinct order IDs. Quarter boundaries are calendar quarters. Relative periods use reference date 2025-01-01; last quarter means 2024-10-01 inclusive through 2025-01-01 exclusive.",
+        "document_id": "kpi-dictionary",
+        "filename": "kpi-dictionary.md",
+        "category": "dictionary",
+        "department": "finance",
+        "version": "1",
+        "page": 1,
+        "chunk_id": "ee6ba357-17cf-5850-8751-b614cade0e53",
+        "content_hash": "6a4ad56fe9087089abc999ecab1ebd355e33283114828fc7c8e3623ece8d6a62"
+      }
+    },
+    {
+      "source_type": "document",
+      "source_id": "document-6df5c3cd-6e29-5362-9e4f-0697dc66432e",
+      "description": "target-methodology.md",
+      "data": {
+        "text": "# Regional sales targets\n\nSynthetic business document for fictional Northstar Retail.\n\nEach region has a monthly USD 100000 net revenue target, increasing to USD 150000 in November and December. Targets are illustrative planning assumptions, not fitted to realized sales. Compare regional monthly net revenue against the corresponding region-month target. Product-level targets are unavailable.",
+        "document_id": "target-methodology",
+        "filename": "target-methodology.md",
+        "category": "policy",
+        "department": "sales",
+        "version": "1",
+        "page": 1,
+        "chunk_id": "6df5c3cd-6e29-5362-9e4f-0697dc66432e",
+        "content_hash": "7cc0b9ec78c6319379ddbc6a0895221d2a6d77f6471c54c5c01ce76966ca0025"
+      }
+    },
+    {
+      "source_type": "document",
+      "source_id": "document-3c568850-3c00-560b-88f9-e6845ecba8c2",
+      "description": "return-policy.md",
+      "data": {
+        "text": "# Return and refund policy\n\nSynthetic business document for fictional Northstar Retail.\n\nAt most one consolidated return exists per sold item. Returned units cannot exceed purchased units. Refunds equal the returned proportion of the line after discount, rounded half up to two decimal places. Electronics have a deliberately higher synthetic return probability. The dataset does not model return processing dates or operational refund delays.",
+        "document_id": "return-policy",
+        "filename": "return-policy.md",
+        "category": "policy",
+        "department": "operations",
+        "version": "1",
+        "page": 1,
+        "chunk_id": "3c568850-3c00-560b-88f9-e6845ecba8c2",
+        "content_hash": "6c47fadd9c30f13b6d4b40e220113fe50ea1b3dae5bd8966fe5b60050fb37efc"
+      }
+    }
+  ],
+  "executed_queries": [
+    "SELECT CASE WHEN o.ordered_at < '2024-10-01' THEN 'Q3' ELSE 'Q4' END AS quarter, COUNT(DISTINCT o.id) AS orders, SUM(i.quantity * i.unit_price - i.discount_amount - COALESCE(r.refund_amount, 0)) AS net_revenue FROM orders AS o JOIN regions AS rg ON rg.id = o.region_id JOIN order_items AS i ON i.order_id = o.id LEFT JOIN returns AS r ON r.order_item_id = i.id WHERE rg.name = 'West' AND o.ordered_at >= '2024-07-01' AND o.ordered_at < '2025-01-01' GROUP BY 1 ORDER BY 1 NULLS LAST"
+  ],
+  "usage": {
+    "model_calls": 4,
+    "tool_calls": 3,
+    "tokens": null,
+    "elapsed_seconds": 0.078
+  }
+}
